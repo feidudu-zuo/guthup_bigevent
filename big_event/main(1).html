@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>live转换</title>
+    <style>
+        .control{
+            height: 700px;
+            width: 200px;
+            background-color: #333;
+            line-height: 20px;
+            font-size: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .control>.up {
+            width: 200px;
+            height: 40px;
+            color: #333;
+            border: 5px solid darkblue;
+            background-color: #1f2937;
+        }
+        .control>.up>.left_up {
+            color: white;
+            float: left;
+            font-size: 20px;
+            line-height: 20px;
+            margin: 7px auto 0;
+        }
+        .input {
+            background-color: azure;
+            height: 350px;
+            width: 800px;
+            box-shadow: #aaa 3px 3px 3px 3px;
+            position: absolute;
+            left: 208px;
+            top: 8px;
+        }
+        .input > .upload {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+        .view {
+            position: absolute;
+            height: 347px;
+            width: 800px;
+            left: 208px;
+            top: 355px;
+            background-color: aliceblue;
+            box-shadow: #aaa 3px 3px 3px 3px;
+        }
+        .view > .result {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="control">
+        <div class="up">
+            <p class="left_up">资源管理器</p>
+        </div>
+    </div>
+
+    <div class="input">
+            <div class="upload">
+                <form>
+                    <input type="button" value="导入">
+                </form>
+            </div>
+    </div>
+
+    <div class="view">
+            <div class="result">
+                <p>预览效果</p>
+            </div>
+    </div>
+
+</body>
+</html>

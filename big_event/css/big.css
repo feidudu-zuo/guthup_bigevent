@@ -1,0 +1,23 @@
+/*文件管理栏 start*/
+.control{
+    height: 100%;
+    width: 200px;
+    color: #333;
+    border: white 2px solid;
+    line-height: 40px;
+    font-size: 15px;
+}
+.control>.up {
+    width: 200px;
+    height: 40px;
+    color: #333;
+    border:darkblue;
+}
+.control>.up> p {
+    color: white;
+    float: left;
+    font-size: 40px;
+    line-height: 40px;
+}
+
+/*文件管理栏 end*/

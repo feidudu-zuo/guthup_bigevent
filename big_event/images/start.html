@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>matter!</title>
+</head>
+
+<body>
+    <div id="app">
+
+
+        <!-- 插值表达式 -->
+        <!-- <p>{{ title }}</p>
+        <p>{{ content }}</p>
+        <p>{{ 1 + 2 + 3}}</p>
+        <p>{{ 1 > 2? '对' : '错'}}</p>
+        <p>{{ output() }}</p>  
+        <p>{{ output() }}</p>
+        <p>{{ output() }}</p>   
+        <p>{{ outputContent }}</p>
+        <p>{{ outputContent }}</p>
+        <p>{{ outputContent }}</p> -->
+
+
+        <!-- 指令 -->
+
+         <!-- 内容指令 -->
+        <!-- <p v-text='htmlcontent'>123</p>
+        <p v-html='htmlcontent'>123</p> -->
+        <!-- 可以识别语法  并覆盖原有的标签内容-->
+
+
+         <!-- 渲染指令 -->
+        <!-- <p v-for="item in arr" >这是内容:{{ item }}</p>
+        <p v-for="(item,key,index) in brr" >这是内容：{{item}} {{key}} {{index}}</p>
+        <p v-if="bool">标签内容</p>
+        <p v-if="false">标签内容2</p>
+        <p v-show="bool">标签内容3</p>
+        <p v-show="false">标签内容4</p> -->
+
+
+        <!-- 属性指令 -->
+
+        <p title="标题">内容</p>
+        <p v-bind:title="title">内容2</p>
+        <p :title="title">内容3</p>
+
+        <!-- 事件指令 -->
+        <button v-on:click="output">按钮</button>
+        <button @click="output">按钮2</button>
+
+        <!-- 表单指令：实现双向绑定 -->
+        <input type="text" v-model="inputvalue">
+        <p v-text="inputvalue"></p>
+
+
+        <!-- 修饰符 -->
+        <input type="text" v-model.trim="inputvalue">
+
+
+    </div>
+    <script src="./vue.min.js"></script>
+
+    <script>
+        // 响应式数据与插值表达式
+        const vm = new Vue({
+            el: '#app',//逗号不要省！！
+            data () {
+                return{
+                    title : '这是标题',
+                    content : '内容文本',
+                    htmlcontent : '这是一个<span>span</span>标签',
+                    arr : ['a','b','c','d'],
+                    brr : {a : 10, b : 20, c : 30},
+                    bool : true,
+                    inputvalue : '默认内容'
+                }
+            },//注意逗号
+            // 函数封装   
+            methods: {
+                output () {
+                    console.log('methods执行了')
+                    return '标题为' + ':' + this.title + ',' + '内容为' + this.content
+                }
+
+            },
+            // 计算属性:具有缓存性
+            computed: {
+               outputContent () {
+                    console.log('computed执行了')
+                    return '标题为' + ':' + this.title + ',' + '内容为' + this.content
+                }
+            },              
+            // 侦听器
+            watch: {
+                title (newValue, oldValue) {
+                    console.log(newValue,oldValue)
+                }
+            }
+            
+        })
+
+    </script>
+
+    
+
+</body>
+</html>
